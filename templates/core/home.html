@@ -1,0 +1,309 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<div class="hero-section text-center py-5">
+
+    <div class="py-5">
+
+        <span class="badge rounded-pill text-bg-primary px-3 py-2 mb-3">
+            SIH 2026 • Smart Education
+        </span>
+
+        <h1 class="display-4 fw-bold mb-3">
+            Turn Achievements Into
+            <span class="text-primary">Opportunities</span>
+        </h1>
+
+        <p class="lead text-muted mx-auto hero-text">
+            SkillBridge AI converts verified coursework, projects,
+            competitions and micro-credentials into a portable skill
+            passport and provides explainable internship recommendations.
+        </p>
+
+        <div class="mt-4">
+
+            {% if user.is_authenticated %}
+
+                <a href="{% url 'dashboard' %}"
+                   class="btn btn-primary btn-lg px-4 me-2">
+                    Go to Dashboard →
+                </a>
+
+                <a href="{% url 'opportunity_list' %}"
+                   class="btn btn-outline-dark btn-lg px-4">
+                    Explore Opportunities
+                </a>
+
+            {% else %}
+
+                <a href="{% url 'register' %}"
+                   class="btn btn-primary btn-lg px-4 me-2">
+                    Build Your Skill Passport →
+                </a>
+
+                <a href="{% url 'login' %}"
+                   class="btn btn-outline-dark btn-lg px-4">
+                    Login
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- HOW IT WORKS -->
+
+<div class="text-center mb-4">
+
+    <h2 class="fw-bold">
+        One Platform. From Evidence to Opportunity.
+    </h2>
+
+    <p class="text-muted">
+        SkillBridge AI makes student skills visible, verifiable and actionable.
+    </p>
+
+</div>
+
+
+<div class="row g-4 mb-5">
+
+    <div class="col-md-3">
+
+        <div class="card feature-card h-100 shadow-sm border-0">
+
+            <div class="card-body text-center p-4">
+
+                <div class="feature-icon">
+                    📄
+                </div>
+
+                <h4>1. Upload</h4>
+
+                <p class="text-muted mb-0">
+                    Add certificates, projects, coursework and achievements.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-3">
+
+        <div class="card feature-card h-100 shadow-sm border-0">
+
+            <div class="card-body text-center p-4">
+
+                <div class="feature-icon">
+                    ✅
+                </div>
+
+                <h4>2. Verify</h4>
+
+                <p class="text-muted mb-0">
+                    Build trust using evidence-based verification.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-3">
+
+        <div class="card feature-card h-100 shadow-sm border-0">
+
+            <div class="card-body text-center p-4">
+
+                <div class="feature-icon">
+                    🎯
+                </div>
+
+                <h4>3. Match</h4>
+
+                <p class="text-muted mb-0">
+                    Discover internships based on verified and relevant skills.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-3">
+
+        <div class="card feature-card h-100 shadow-sm border-0">
+
+            <div class="card-body text-center p-4">
+
+                <div class="feature-icon">
+                    🚀
+                </div>
+
+                <h4>4. Improve</h4>
+
+                <p class="text-muted mb-0">
+                    Identify missing skills and receive a learning roadmap.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- KEY FEATURES -->
+
+<div class="row align-items-center bg-white rounded-4 shadow-sm p-4 p-md-5 mb-5">
+
+    <div class="col-md-7">
+
+        <span class="text-primary fw-semibold">
+            EXPLAINABLE MATCHING
+        </span>
+
+        <h2 class="fw-bold mt-2">
+            Don't just get a recommendation.
+            Understand why.
+        </h2>
+
+        <p class="text-muted mt-3">
+            SkillBridge AI shows the skills that matched an opportunity,
+            identifies missing skills and connects recommendations to
+            verified student evidence.
+        </p>
+
+        <ul class="list-unstyled">
+
+            <li class="mb-2">
+                ✓ Evidence-based skill matching
+            </li>
+
+            <li class="mb-2">
+                ✓ Explainable match scores
+            </li>
+
+            <li class="mb-2">
+                ✓ Skill gap analysis
+            </li>
+
+            <li>
+                ✓ Personalized learning roadmap
+            </li>
+
+        </ul>
+
+    </div>
+
+
+    <div class="col-md-5">
+
+        <div class="match-preview p-4 rounded-4">
+
+            <h5 class="fw-bold">
+                Backend Developer Intern
+            </h5>
+
+            <p class="text-muted">
+                Example Opportunity
+            </p>
+
+            <div class="d-flex justify-content-between mb-2">
+
+                <span>
+                    Match Score
+                </span>
+
+                <strong class="text-primary">
+                    75%
+                </strong>
+
+            </div>
+
+            <div class="progress mb-4">
+
+                <div class="progress-bar"
+                     role="progressbar"
+                     style="width: 75%">
+                </div>
+
+            </div>
+
+            <p class="mb-2">
+                <strong>Matched Skills</strong>
+            </p>
+
+            <span class="badge text-bg-success me-1">
+                Python
+            </span>
+
+            <span class="badge text-bg-success me-1">
+                Django
+            </span>
+
+            <span class="badge text-bg-success">
+                SQL
+            </span>
+
+            <p class="mt-4 mb-2">
+                <strong>Skill Gap</strong>
+            </p>
+
+            <span class="badge text-bg-warning">
+                Docker
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- FINAL CTA -->
+
+<div class="text-center py-5">
+
+    <h2 class="fw-bold">
+        Build a Skill Profile That Speaks for You.
+    </h2>
+
+    <p class="text-muted">
+        Transform your achievements into verified opportunities.
+    </p>
+
+    {% if not user.is_authenticated %}
+
+        <a href="{% url 'register' %}"
+           class="btn btn-primary btn-lg px-5">
+            Get Started →
+        </a>
+
+    {% else %}
+
+        <a href="{% url 'dashboard' %}"
+           class="btn btn-primary btn-lg px-5">
+            Open Dashboard →
+        </a>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

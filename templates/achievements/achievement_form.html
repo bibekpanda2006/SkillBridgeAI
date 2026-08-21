@@ -1,0 +1,278 @@
+{% extends "base.html" %}
+
+{% block title %}
+Add Achievement | SkillBridge AI
+{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-lg-8">
+
+        <div class="mb-4">
+
+            <a href="{% url 'achievement_list' %}"
+               class="text-decoration-none">
+
+                <i class="bi bi-arrow-left"></i>
+                Back to Achievements
+
+            </a>
+
+            <h2 class="fw-bold mt-3">
+                Add New Achievement
+            </h2>
+
+            <p class="text-muted">
+                Add evidence that demonstrates your skills and experience.
+            </p>
+
+        </div>
+
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-body p-4 p-md-5">
+
+                <form method="POST"
+                      enctype="multipart/form-data">
+
+                    {% csrf_token %}
+
+
+                    <!-- TITLE -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label fw-semibold">
+
+                            Achievement Title
+
+                        </label>
+
+                        <input
+                            type="text"
+                            name="title"
+                            class="form-control"
+                            placeholder="Example: Python for Data Science Certificate"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- TYPE -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label fw-semibold">
+
+                            Achievement Type
+
+                        </label>
+
+                        <select
+                            name="achievement_type"
+                            class="form-select"
+                            required
+                        >
+
+                            <option value="">
+                                Select Achievement Type
+                            </option>
+
+                            <option value="certificate">
+                                Certificate
+                            </option>
+
+                            <option value="project">
+                                Project
+                            </option>
+
+                            <option value="competition">
+                                Competition
+                            </option>
+
+                            <option value="course">
+                                Course
+                            </option>
+
+                            <option value="hackathon">
+                                Hackathon
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- ORGANIZATION -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label fw-semibold">
+
+                            Organization / Platform
+
+                        </label>
+
+                        <input
+                            type="text"
+                            name="organization"
+                            class="form-control"
+                            placeholder="Example: Coursera, IBM, College"
+                        >
+
+                    </div>
+
+
+                    <!-- DESCRIPTION -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label fw-semibold">
+
+                            Description
+
+                        </label>
+
+                        <textarea
+                            name="description"
+                            rows="4"
+                            class="form-control"
+                            placeholder="Describe what you learned or achieved..."
+                        ></textarea>
+
+                    </div>
+
+
+                    <!-- CERTIFICATE ID -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label fw-semibold">
+
+                            Certificate / Credential ID
+
+                        </label>
+
+                        <input
+                            type="text"
+                            name="certificate_id"
+                            class="form-control"
+                            placeholder="Optional"
+                        >
+
+                    </div>
+
+
+                    <!-- SKILLS -->
+
+                    <div class="mb-4">
+
+                        <label class="form-label fw-semibold">
+
+                            Related Skills
+
+                        </label>
+
+                        <select
+                            name="skills"
+                            class="form-select"
+                            multiple
+                            size="6"
+                        >
+
+                            {% for skill in skills %}
+
+                                <option value="{{ skill.id }}">
+
+                                    {{ skill.name }}
+
+                                </option>
+
+                            {% empty %}
+
+                                <option disabled>
+
+                                    No skills available yet
+
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                        <small class="text-muted">
+
+                            Hold Ctrl while clicking to select multiple skills.
+
+                        </small>
+
+                    </div>
+
+
+                    <!-- PROOF -->
+
+                    <div class="mb-4">
+
+                        <label class="form-label fw-semibold">
+
+                            Upload Proof
+
+                        </label>
+
+                        <input
+                            type="file"
+                            name="proof"
+                            class="form-control"
+                        >
+
+                        <small class="text-muted">
+
+                            Upload certificate, project document or other evidence.
+
+                        </small>
+
+                    </div>
+
+
+                    <!-- BUTTONS -->
+
+                    <div class="d-flex gap-2">
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary"
+                        >
+
+                            <i class="bi bi-cloud-arrow-up me-1"></i>
+
+                            Save Achievement
+
+                        </button>
+
+
+                        <a
+                            href="{% url 'achievement_list' %}"
+                            class="btn btn-outline-secondary"
+                        >
+
+                            Cancel
+
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

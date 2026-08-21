@@ -1,0 +1,732 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+Dashboard | SkillBridge AI
+{% endblock %}
+
+
+{% block content %}
+
+
+<!-- WELCOME SECTION -->
+
+<div class="row align-items-center mb-5">
+
+    <div class="col-lg-8">
+
+        <h1 class="fw-bold">
+
+            Welcome back,
+            {{ request.user.username }} 👋
+
+        </h1>
+
+
+        <p class="text-muted fs-5 mb-0">
+
+            Build your verified Skill Passport and discover
+            opportunities that match your demonstrated skills.
+
+        </p>
+
+    </div>
+
+
+    <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+
+        <a
+            href="{% url 'achievement_create' %}"
+            class="btn btn-primary btn-lg"
+        >
+
+            <i class="bi bi-plus-circle me-2"></i>
+
+            Add Achievement
+
+        </a>
+
+    </div>
+
+</div>
+
+
+
+<!-- STATISTICS -->
+
+<div class="row g-4 mb-5">
+
+
+    <!-- TOTAL ACHIEVEMENTS -->
+
+    <div class="col-md-6 col-lg-3">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body p-4">
+
+                <div class="d-flex
+                            justify-content-between
+                            align-items-center">
+
+                    <div>
+
+                        <p class="text-muted mb-1">
+
+                            Achievements
+
+                        </p>
+
+                        <h2 class="fw-bold mb-0">
+
+                            {{ total_achievements }}
+
+                        </h2>
+
+                    </div>
+
+
+                    <div class="fs-1 text-primary">
+
+                        <i class="bi bi-trophy"></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- VERIFIED -->
+
+    <div class="col-md-6 col-lg-3">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body p-4">
+
+                <div class="d-flex
+                            justify-content-between
+                            align-items-center">
+
+                    <div>
+
+                        <p class="text-muted mb-1">
+
+                            Verified
+
+                        </p>
+
+                        <h2 class="fw-bold mb-0 text-success">
+
+                            {{ verified_achievements }}
+
+                        </h2>
+
+                    </div>
+
+
+                    <div class="fs-1 text-success">
+
+                        <i class="bi bi-patch-check"></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- PENDING -->
+
+    <div class="col-md-6 col-lg-3">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body p-4">
+
+                <div class="d-flex
+                            justify-content-between
+                            align-items-center">
+
+                    <div>
+
+                        <p class="text-muted mb-1">
+
+                            Pending Review
+
+                        </p>
+
+                        <h2 class="fw-bold mb-0 text-warning">
+
+                            {{ pending_achievements }}
+
+                        </h2>
+
+                    </div>
+
+
+                    <div class="fs-1 text-warning">
+
+                        <i class="bi bi-hourglass-split"></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- VERIFIED SKILLS -->
+
+    <div class="col-md-6 col-lg-3">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body p-4">
+
+                <div class="d-flex
+                            justify-content-between
+                            align-items-center">
+
+                    <div>
+
+                        <p class="text-muted mb-1">
+
+                            Verified Skills
+
+                        </p>
+
+                        <h2 class="fw-bold mb-0">
+
+                            {{ total_skills }}
+
+                        </h2>
+
+                    </div>
+
+
+                    <div class="fs-1 text-info">
+
+                        <i class="bi bi-lightning-charge"></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+
+<!-- QUICK ACTIONS -->
+
+<div class="row g-4 mb-5">
+
+
+    <div class="col-lg-4">
+
+        <div class="card
+                    border-0
+                    shadow-sm
+                    h-100">
+
+            <div class="card-body p-4">
+
+                <div class="fs-1 text-primary mb-3">
+
+                    <i class="bi bi-cloud-arrow-up"></i>
+
+                </div>
+
+
+                <h4 class="fw-bold">
+
+                    Add Achievement
+
+                </h4>
+
+
+                <p class="text-muted">
+
+                    Upload certificates, projects,
+                    hackathons and other achievements
+                    as verifiable evidence.
+
+                </p>
+
+
+                <a
+                    href="{% url 'achievement_create' %}"
+                    class="btn btn-outline-primary"
+                >
+
+                    Add Evidence
+
+                    <i class="bi bi-arrow-right ms-1"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="col-lg-4">
+
+        <div class="card
+                    border-0
+                    shadow-sm
+                    h-100">
+
+            <div class="card-body p-4">
+
+                <div class="fs-1 text-success mb-3">
+
+                    <i class="bi bi-person-vcard"></i>
+
+                </div>
+
+
+                <h4 class="fw-bold">
+
+                    My Skill Passport
+
+                </h4>
+
+
+                <p class="text-muted">
+
+                    View your skills and the verified
+                    evidence supporting each skill.
+
+                </p>
+
+
+                <a
+                    href="{% url 'skill_passport' %}"
+                    class="btn btn-outline-success"
+                >
+
+                    View Passport
+
+                    <i class="bi bi-arrow-right ms-1"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="col-lg-4">
+
+        <div class="card
+                    border-0
+                    shadow-sm
+                    h-100">
+
+            <div class="card-body p-4">
+
+                <div class="fs-1 text-warning mb-3">
+
+                    <i class="bi bi-briefcase"></i>
+
+                </div>
+
+
+                <h4 class="fw-bold">
+
+                    Find Opportunities
+
+                </h4>
+
+
+                <p class="text-muted">
+
+                    Discover internships and opportunities
+                    ranked according to your verified skills.
+
+                </p>
+
+
+                <a
+                    href="{% url 'opportunity_list' %}"
+                    class="btn btn-outline-warning"
+                >
+
+                    Explore Matches
+
+                    <i class="bi bi-arrow-right ms-1"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+
+<!-- TOP RECOMMENDATIONS -->
+
+<div class="d-flex
+            justify-content-between
+            align-items-center
+            mb-4">
+
+
+    <div>
+
+        <h3 class="fw-bold mb-1">
+
+            <i class="bi bi-stars text-primary me-2"></i>
+
+            Recommended for You
+
+        </h3>
+
+
+        <p class="text-muted mb-0">
+
+            Opportunities ranked using your verified skills.
+
+        </p>
+
+    </div>
+
+
+    <a
+        href="{% url 'opportunity_list' %}"
+        class="btn btn-sm btn-outline-primary"
+    >
+
+        View All
+
+    </a>
+
+
+</div>
+
+
+
+<div class="row g-4">
+
+
+{% for item in recommended_opportunities %}
+
+
+<div class="col-md-6 col-lg-4">
+
+    <div class="card border-0 shadow-sm h-100">
+
+
+        <div class="card-body p-4">
+
+
+            <div class="d-flex
+                        justify-content-between
+                        align-items-start
+                        mb-3">
+
+
+                <span class="badge
+                             bg-primary
+                             fs-6">
+
+                    {{ item.match_score }}% Match
+
+                </span>
+
+
+                <i class="bi bi-briefcase
+                          fs-3
+                          text-primary">
+
+                </i>
+
+
+            </div>
+
+
+            <h5 class="fw-bold">
+
+                {{ item.opportunity.title }}
+
+            </h5>
+
+
+            <p class="text-muted">
+
+                <i class="bi bi-building me-1"></i>
+
+                {{ item.opportunity.company }}
+
+            </p>
+
+
+            <div class="mb-3">
+
+
+                {% for skill in item.matching_skills %}
+
+                    <span class="badge
+                                 bg-success
+                                 me-1
+                                 mb-1">
+
+                        {{ skill.name }}
+
+                    </span>
+
+                {% empty %}
+
+                    <span class="text-muted small">
+
+                        Add verified skills to improve
+                        your recommendations.
+
+                    </span>
+
+                {% endfor %}
+
+
+            </div>
+
+
+        </div>
+
+
+        <div class="card-footer
+                    bg-white
+                    border-0
+                    p-4
+                    pt-0">
+
+
+            <a
+                href="{% url 'opportunity_detail' item.opportunity.id %}"
+                class="btn btn-outline-primary w-100"
+            >
+
+                Why This Match?
+
+            </a>
+
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+{% empty %}
+
+
+<div class="col-12">
+
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-body text-center py-5">
+
+            <i class="bi bi-briefcase
+                      display-4
+                      text-muted">
+
+            </i>
+
+
+            <h4 class="mt-3">
+
+                No Opportunities Yet
+
+            </h4>
+
+
+            <p class="text-muted">
+
+                Opportunities will appear here once
+                they are added to the platform.
+
+            </p>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+
+{% endfor %}
+
+
+</div>
+
+
+
+<!-- HOW IT WORKS -->
+
+<div class="mt-5 pt-4">
+
+    <h3 class="fw-bold text-center mb-4">
+
+        How SkillBridge AI Works
+
+    </h3>
+
+
+    <div class="row text-center g-4">
+
+
+        <div class="col-md-3">
+
+            <div class="p-3">
+
+                <div class="display-6 text-primary">
+
+                    1
+
+                </div>
+
+                <h6 class="fw-bold">
+
+                    Add Evidence
+
+                </h6>
+
+                <p class="text-muted small">
+
+                    Upload projects,
+                    certificates or achievements.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-3">
+
+            <div class="p-3">
+
+                <div class="display-6 text-success">
+
+                    2
+
+                </div>
+
+                <h6 class="fw-bold">
+
+                    Verify Skills
+
+                </h6>
+
+                <p class="text-muted small">
+
+                    Skills are connected with
+                    supporting evidence.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-3">
+
+            <div class="p-3">
+
+                <div class="display-6 text-warning">
+
+                    3
+
+                </div>
+
+                <h6 class="fw-bold">
+
+                    Build Passport
+
+                </h6>
+
+                <p class="text-muted small">
+
+                    Create an evidence-based
+                    Skill Passport.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-3">
+
+            <div class="p-3">
+
+                <div class="display-6 text-danger">
+
+                    4
+
+                </div>
+
+                <h6 class="fw-bold">
+
+                    Get Matched
+
+                </h6>
+
+                <p class="text-muted small">
+
+                    Discover opportunities and
+                    understand why you match.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+{% endblock %}

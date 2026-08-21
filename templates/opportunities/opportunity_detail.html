@@ -1,0 +1,290 @@
+{% extends "base.html" %}
+
+{% block title %}
+Why This Match? | SkillBridge AI
+{% endblock %}
+
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+<div class="col-lg-9">
+
+
+<a
+    href="{% url 'opportunity_list' %}"
+    class="text-decoration-none"
+>
+
+    <i class="bi bi-arrow-left"></i>
+
+    Back to Opportunities
+
+</a>
+
+
+<div class="card border-0 shadow-sm mt-4">
+
+<div class="card-body p-4 p-md-5">
+
+
+<div class="row align-items-center">
+
+
+<div class="col-md-8">
+
+    <h2 class="fw-bold">
+
+        {{ opportunity.title }}
+
+    </h2>
+
+
+    <p class="text-muted">
+
+        <i class="bi bi-building"></i>
+
+        {{ opportunity.company }}
+
+    </p>
+
+
+    {% if opportunity.location %}
+
+    <p class="text-muted">
+
+        <i class="bi bi-geo-alt"></i>
+
+        {{ opportunity.location }}
+
+    </p>
+
+    {% endif %}
+
+</div>
+
+
+<div class="col-md-4 text-md-end mt-3 mt-md-0">
+
+
+<div class="display-4 fw-bold text-primary">
+
+    {{ match_score }}%
+
+</div>
+
+<p class="text-muted">
+
+    Skill Match
+
+</p>
+
+
+</div>
+
+</div>
+
+
+<hr class="my-4">
+
+
+<h4 class="fw-bold">
+
+    <i class="bi bi-check-circle text-success"></i>
+
+    Why You Match
+
+</h4>
+
+
+<p class="text-muted">
+
+    These verified skills from your Skill Passport match
+    the opportunity requirements.
+
+</p>
+
+
+<div class="mb-4">
+
+
+{% for skill in matching_skills %}
+
+<div class="border rounded p-3 mb-2">
+
+<div class="d-flex justify-content-between
+            align-items-center">
+
+
+<div>
+
+<h6 class="mb-0">
+
+    ✓ {{ skill.name }}
+
+</h6>
+
+<small class="text-muted">
+
+    Supported by verified evidence
+
+</small>
+
+</div>
+
+</div>
+
+
+{% if skill in skill_evidence %}
+
+<div class="mt-2">
+
+
+<small class="fw-semibold">
+
+Evidence:
+
+</small>
+
+
+{% for achievement in skill_evidence|default_if_none:'' %}
+
+{% endfor %}
+
+
+{% for evidence_skill, achievements in skill_evidence.items %}
+
+{% if evidence_skill == skill %}
+
+<ul class="mb-0 mt-1">
+
+{% for achievement in achievements %}
+
+<li>
+
+    {{ achievement.title }}
+
+    {% if achievement.organization %}
+
+    <span class="text-muted">
+
+        — {{ achievement.organization }}
+
+    </span>
+
+    {% endif %}
+
+</li>
+
+{% endfor %}
+
+</ul>
+
+{% endif %}
+
+{% endfor %}
+
+</div>
+
+{% endif %}
+
+</div>
+
+{% empty %}
+
+<p class="text-muted">
+
+No matching verified skills yet.
+
+</p>
+
+{% endfor %}
+
+
+</div>
+
+
+<hr class="my-4">
+
+
+<h4 class="fw-bold">
+
+<i class="bi bi-lightbulb text-warning"></i>
+
+Skills You Can Improve
+
+</h4>
+
+
+<p class="text-muted">
+
+These required skills are currently missing from
+your Skill Passport.
+
+</p>
+
+
+<div class="mb-4">
+
+
+{% for skill in missing_skills %}
+
+<span
+    class="badge
+           text-bg-warning
+           px-3
+           py-2
+           me-2
+           mb-2"
+>
+
+    {{ skill.name }}
+
+</span>
+
+{% empty %}
+
+<div class="alert alert-success">
+
+<i class="bi bi-check-circle"></i>
+
+Great! You currently meet all required skills
+for this opportunity.
+
+</div>
+
+{% endfor %}
+
+
+</div>
+
+
+<hr class="my-4">
+
+
+<h4 class="fw-bold">
+
+<i class="bi bi-file-earmark-text"></i>
+
+Opportunity Description
+
+</h4>
+
+
+<p>
+
+{{ opportunity.description }}
+
+</p>
+
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

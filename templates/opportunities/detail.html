@@ -1,0 +1,297 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row">
+
+    <div class="col-md-8">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body p-4">
+
+                <h2>
+                    {{ opportunity.title }}
+                </h2>
+
+                <h5 class="text-muted">
+                    {{ opportunity.company }}
+                </h5>
+
+                {% if opportunity.location %}
+
+                    <p>
+                        📍 {{ opportunity.location }}
+                    </p>
+
+                {% endif %}
+
+                <hr>
+
+                <p>
+                    {{ opportunity.description }}
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="card shadow-sm mt-4">
+
+            <div class="card-body p-4">
+
+                <h4>
+                    Why You Match
+                </h4>
+
+                <p class="text-muted">
+                    Your recommendation is based on verified
+                    evidence in your Skill Passport.
+                </p>
+
+
+                {% for skill in match.matched_required %}
+
+                    <div class="card bg-light mb-3">
+
+                        <div class="card-body">
+
+                            <h5 class="text-success">
+
+                                ✓ {{ skill }}
+
+                            </h5>
+
+                            <p class="mb-2">
+                                Supporting Evidence:
+                            </p>
+
+
+                            {% for evidence in match.skill_evidence|get_item:skill %}
+
+                                <div>
+
+                                    📄 {{ evidence.title }}
+
+                                </div>
+
+                            {% endfor %}
+
+                        </div>
+
+                    </div>
+
+                {% empty %}
+
+                    <p class="text-muted">
+
+                        No required skills matched yet.
+
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+
+        <div class="card shadow-sm mt-4">
+
+            <div class="card-body p-4">
+
+                <h4 class="text-danger">
+
+                    Missing Skills
+
+                </h4>
+
+                <p class="text-muted">
+
+                    Developing these skills could improve
+                    your compatibility.
+
+                </p>
+
+
+                {% for skill in match.missing_required %}
+
+                    <span class="badge bg-danger fs-6 me-2 mb-2">
+
+                        ✗ {{ skill }}
+
+                    </span>
+
+                {% empty %}
+
+                    <div class="alert alert-success">
+
+                        🎉 You have all required skills!
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card shadow-sm mt-4">
+
+    <div class="card-body p-4">
+
+        <h4>
+            📚 Personalized Learning Roadmap
+        </h4>
+
+        <p class="text-muted">
+
+            Recommended next steps based on
+            the skills required for this opportunity.
+
+        </p>
+
+
+        {% for item in roadmap %}
+
+        <div class="card mb-3 bg-light">
+
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between">
+
+                    <h5>
+
+                        {{ forloop.counter }}.
+                        {{ item.skill }}
+
+                    </h5>
+
+
+                    {% if item.priority == "High" %}
+
+                        <span class="badge bg-danger">
+
+                            High Priority
+
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge bg-warning text-dark">
+
+                            Medium Priority
+
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                <p class="mb-0">
+
+                    {{ item.recommendation }}
+
+                </p>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="alert alert-success">
+
+            🎉 Excellent! You currently meet all
+            required skills for this opportunity.
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+    <div class="col-md-4">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body text-center p-4">
+
+                <h6 class="text-muted">
+
+                    YOUR MATCH SCORE
+
+                </h6>
+
+                <h1>
+
+                    {{ match.score }}%
+
+                </h1>
+
+
+                {% if match.score >= 80 %}
+
+                    <span class="badge bg-success">
+
+                        Strong Match
+
+                    </span>
+
+                {% elif match.score >= 50 %}
+
+                    <span class="badge bg-warning text-dark">
+
+                        Moderate Match
+
+                    </span>
+
+                {% else %}
+
+                    <span class="badge bg-danger">
+
+                        Low Match
+
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <div class="card shadow-sm mt-4">
+
+            <div class="card-body">
+
+                <h5>
+                    Required Skills
+                </h5>
+
+                {% for skill in opportunity.required_skills.all %}
+
+                    <span class="badge bg-secondary mb-2">
+
+                        {{ skill.name }}
+
+                    </span>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}  
